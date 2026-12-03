@@ -23,7 +23,7 @@ footer{text-align:center;padding:20px;color:#7a887f;font-size:12px}
 <header><h1>سلامتی همراه 🌿</h1><div class="sub">با هم، سالم و شاد بمونیم</div></header>
 <main>
 <section class="hero"><img src="couple.png" alt="تصویر فانتزی خانواده"><div><strong>سلامتی شما برای ما مهمه 💚</strong><p>قدم‌های کوچیک، حال خوب بیشتر</p><small>نسخه آزمایشی اولیه</small></div></section>
-<nav><button class="active" data-tab="today">امروز</button><button data-tab="meds">داروهای من</button><button data-tab="pharmacy">داروخانه</button><button data-tab="record">پرونده</button><button data-tab="about">درباره برنامه</button></nav>
+<section id="profileGate" class="card"><h2>انتخاب پروفایل</h2><p class="muted">برای ادامه، پروفایل خودت رو انتخاب کن. این نسخه آزمایشی بدون رمز است.</p><div id="profileList" class="stock-grid"></div><div class="card"><h2>افزودن عضو خانواده</h2><input id="newProfileName" placeholder="نام عضو خانواده"><input id="newProfileRelation" placeholder="نسبت خانوادگی (مثلاً پدر، مادر، خواهر)"><button class="btn primary" onclick="addProfile()">افزودن پروفایل</button></div></section><div id="appContent" class="hidden"><div class="card row"><div><small>پروفایل فعال</small><br><b id="activeProfileLabel"></b></div><button class="btn" onclick="switchProfile()">تغییر پروفایل</button></div><nav><button class="active" data-tab="today">امروز</button><button data-tab="meds">داروهای من</button><button data-tab="pharmacy">داروخانه</button><button data-tab="record">پرونده</button><button data-tab="about">درباره برنامه</button></nav>
 <section id="today" class="tab">
 <div class="card"><h2>داروهای امروز</h2><div id="todayList"></div><p class="muted">این نسخه نمایشی است؛ یادآوری واقعی و همگام‌سازی آنلاین هنوز فعال نیست.</p></div>
 </section>
@@ -33,14 +33,24 @@ footer{text-align:center;padding:20px;color:#7a887f;font-size:12px}
 <section id="pharmacy" class="tab hidden">
 <div class="card"><div class="stock-head"><h2>داروخانه خانوادگی</h2><span class="pill">موجودی</span></div><input id="stockName" placeholder="نام دارو"><div class="grid"><input id="qty" type="number" min="0" placeholder="تعداد"><input id="expiry" type="month" aria-label="تاریخ انقضا"></div><input id="owner" placeholder="متعلق به چه کسی؟"><button class="btn primary" onclick="addStock()">ثبت در داروخانه</button></div><div class="card"><h2>داروهای موجود</h2><div id="stockList" class="stock-grid"></div></div>
 </section>
-<section id="about" class="tab hidden"><div class="card"><h2>دربارهٔ دارویار</h2><p><b>سلامتی همراه 🌿</b></p><p class="muted">نسخهٔ فعلی: ۰.۲.۰</p><p class="muted">تاریخ انتشار: ۳ دسامبر ۲۰۲۶</p></div><div class="card"><h2>تاریخچهٔ تغییرات</h2><div class="row"><div><b>نسخهٔ ۰.۲.۰</b><br><small>ظاهر داروخانه به شکل کارت‌های مرتب تغییر کرد و صفحهٔ «دربارهٔ برنامه» اضافه شد.</small></div></div><div class="row"><div><b>نسخهٔ ۰.۱.۰</b><br><small>نسخهٔ اولیه: امروز، داروهای من، داروخانه و پروندهٔ دارویی.</small></div></div></div></section>
+<section id="about" class="tab hidden"><div class="card"><h2>دربارهٔ دارویار</h2><p><b>سلامتی همراه 🌿</b></p><p class="muted">نسخهٔ فعلی: ۰.۳.۰</p><p class="muted">تاریخ انتشار: ۳ دسامبر ۲۰۲۶</p></div><div class="card"><h2>تاریخچهٔ تغییرات</h2><div class="row"><div><b>نسخهٔ ۰.۳.۰</b><br><small>صفحهٔ انتخاب پروفایل، پروفایل‌های اولیه و امکان افزودن اعضای خانواده اضافه شد.</small></div></div><div class="row"><div><b>نسخهٔ ۰.۲.۰</b><br><small>ظاهر داروخانه به شکل کارت‌های مرتب تغییر کرد و صفحهٔ «دربارهٔ برنامه» اضافه شد.</small></div></div><div class="row"><div><b>نسخهٔ ۰.۱.۰</b><br><small>نسخهٔ اولیه: امروز، داروهای من، داروخانه و پروندهٔ دارویی.</small></div></div></div></section>
 <section id="record" class="tab hidden"><div class="card"><h2>پرونده دارویی</h2><p class="muted">در نسخه کامل، هر عضو پرونده خصوصی با رمز مستقل و دسترسی خانوادگی مجاز خواهد داشت. این نمونه هنوز اطلاعات را فقط در همین مرورگر نگه می‌دارد.</p><div id="recordSummary"></div></div></section>
-<footer>سلامتی همراه · نمونه اولیه · اطلاعات فقط روی همین دستگاه ذخیره می‌شود</footer>
+</div><footer>سلامتی همراه · نمونه اولیه · اطلاعات فقط روی همین دستگاه ذخیره می‌شود</footer>
 </main>
 <script>
-const load=k=>JSON.parse(localStorage.getItem(k)||"[]"), save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const loadRaw=k=>JSON.parse(localStorage.getItem(k)||"[]"), saveRaw=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let profiles=loadRaw("daruyar_profiles");
+if(!profiles.length){profiles=[{id:"me",name:"من",relation:"خودم"},{id:"father",name:"پدر",relation:"پدر"},{id:"mother",name:"مادر",relation:"مادر"}];saveRaw("daruyar_profiles",profiles)}
+let activeProfile=localStorage.getItem("daruyar_active_profile")||profiles[0].id;
+if(!profiles.some(p=>p.id===activeProfile))activeProfile=profiles[0].id;
+const keyFor=(k)=>`daruyar_${activeProfile}_${k}`;
+const load=k=>JSON.parse(localStorage.getItem(keyFor(k))||"[]"), save=(k,v)=>localStorage.setItem(keyFor(k),JSON.stringify(v));
 let meds=load("meds"), stock=load("stock"), done=load("done");
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderProfiles(){document.getElementById("profileList").innerHTML=profiles.map(p=>`<button class="stock-item" onclick="chooseProfile('${esc(p.id)}')"><h3>${esc(p.name)}</h3><p>${esc(p.relation)}</p></button>`).join("");}
+function chooseProfile(id){activeProfile=id;localStorage.setItem("daruyar_active_profile",id);localStorage.setItem("daruyar_profile_selected","1");meds=load("meds");stock=load("stock");done=load("done");document.getElementById("profileGate").classList.add("hidden");document.getElementById("appContent").classList.remove("hidden");let p=profiles.find(x=>x.id===id);document.getElementById("activeProfileLabel").textContent=p?`${p.name} (${p.relation})`:"";render();}
+function switchProfile(){document.getElementById("appContent").classList.add("hidden");document.getElementById("profileGate").classList.remove("hidden");renderProfiles();}
+function addProfile(){let name=document.getElementById("newProfileName").value.trim(),relation=document.getElementById("newProfileRelation").value.trim();if(!name||!relation)return alert("نام و نسبت خانوادگی را وارد کن");profiles.push({id:"p"+Date.now(),name,relation});saveRaw("daruyar_profiles",profiles);document.getElementById("newProfileName").value=document.getElementById("newProfileRelation").value="";renderProfiles();}
 function render(){document.getElementById("todayList").innerHTML=meds.length?meds.map((m,i)=>`<div class="row"><div><b>${esc(m.name)}</b><br><small>${esc(m.dose)} · ${esc(m.time)}</small></div><button class="btn ${done.includes(i)?'':'primary'}" onclick="toggleDone(${i})">${done.includes(i)?"مصرف شد ✓":"مصرف کردم"}</button></div>`).join(""):"<p class='muted'>هنوز دارویی ثبت نشده؛ از بخش «داروهای من» اضافه کن.</p>";
 document.getElementById("medList").innerHTML=meds.map((m,i)=>`<div class="row"><div><b>${esc(m.name)}</b><br><small>${esc(m.dose)} · ${esc(m.time)} · ${esc(m.info)}</small></div><button class="btn" onclick="delMed(${i})">حذف</button></div>`).join("")||"<small>دارویی ثبت نشده.</small>";
 document.getElementById("stockList").innerHTML=stock.map(s=>`<article class="stock-item"><h3>${esc(s.name)}</h3><p>موجودی: ${esc(s.qty||"ثبت نشده")}</p><p>انقضا: ${esc(s.expiry||"ثبت نشده")}</p><p>متعلق به: ${esc(s.owner||"ثبت نشده")}</p></article>`).join("")||"<p class='muted'>دارویی در داروخانه ثبت نشده.</p>";
@@ -51,5 +61,6 @@ function delMed(i){meds.splice(i,1);done=done.filter(x=>x!==i);save("meds",meds)
 function toggleDone(i){done=done.includes(i)?done.filter(x=>x!==i):[...done,i];save("done",done);render()}
 function addStock(){let name=stockName.value.trim();if(!name)return alert("نام دارو را وارد کن");stock.push({name,qty:qty.value,expiry:expiry.value,owner:owner.value});save("stock",stock);stockName.value=qty.value=expiry.value=owner.value="";render()}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.tab))});
-render();
+renderProfiles();
+if(localStorage.getItem("daruyar_profile_selected")){chooseProfile(activeProfile)}
 </script></body></html>
