@@ -16,14 +16,14 @@ nav button.active,.btn.primary{background:var(--green);color:white}
 h2{font-size:18px;margin:0 0 12px;color:var(--ink)}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eee}.row:last-child{border:0}
 small{color:#718078}.pill{background:#fff0df;color:#945b2b;border-radius:99px;padding:6px 10px;font-size:12px}
 input,select{width:100%;padding:13px;border:1px solid #d9e3d9;border-radius:12px;font:inherit;margin:6px 0;background:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hidden{display:none}.muted{color:#6e7c73;font-size:13px;line-height:1.7}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stock-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stock-item{background:#fff;border:1px solid #dceee2;border-radius:18px;padding:14px;min-width:0}.stock-item h3{font-size:16px;margin:0 0 9px;color:var(--ink);overflow-wrap:anywhere}.stock-item p{margin:5px 0;font-size:13px;color:#718078;line-height:1.6}.stock-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.stock-head h2{margin:0}.hidden{display:none}.muted{color:#6e7c73;font-size:13px;line-height:1.7}
 footer{text-align:center;padding:20px;color:#7a887f;font-size:12px}
 </style></head>
 <body>
 <header><h1>سلامتی همراه 🌿</h1><div class="sub">با هم، سالم و شاد بمونیم</div></header>
 <main>
 <section class="hero"><img src="couple.png" alt="تصویر فانتزی خانواده"><div><strong>سلامتی شما برای ما مهمه 💚</strong><p>قدم‌های کوچیک، حال خوب بیشتر</p><small>نسخه آزمایشی اولیه</small></div></section>
-<nav><button class="active" data-tab="today">امروز</button><button data-tab="meds">داروهای من</button><button data-tab="pharmacy">داروخانه</button><button data-tab="record">پرونده</button></nav>
+<nav><button class="active" data-tab="today">امروز</button><button data-tab="meds">داروهای من</button><button data-tab="pharmacy">داروخانه</button><button data-tab="record">پرونده</button><button data-tab="about">درباره برنامه</button></nav>
 <section id="today" class="tab">
 <div class="card"><h2>داروهای امروز</h2><div id="todayList"></div><p class="muted">این نسخه نمایشی است؛ یادآوری واقعی و همگام‌سازی آنلاین هنوز فعال نیست.</p></div>
 </section>
@@ -31,8 +31,9 @@ footer{text-align:center;padding:20px;color:#7a887f;font-size:12px}
 <div class="card"><h2>ثبت دارو</h2><input id="medName" placeholder="نام دقیق دارو و برند"><div class="grid"><input id="dose" placeholder="دوز (مثلاً ۵ میلی‌گرم)"><input id="time" type="time" value="08:00"></div><input id="instructions" placeholder="دستور مصرف / توضیحات"><button class="btn primary" onclick="addMed()">افزودن دارو</button></div><div class="card"><h2>داروهای ثبت‌شده</h2><div id="medList"></div></div>
 </section>
 <section id="pharmacy" class="tab hidden">
-<div class="card"><h2>داروخانه خانوادگی</h2><input id="stockName" placeholder="نام دارو"><div class="grid"><input id="qty" type="number" min="0" placeholder="تعداد"><input id="expiry" type="month" aria-label="تاریخ انقضا"></div><input id="owner" placeholder="متعلق به چه کسی؟"><button class="btn primary" onclick="addStock()">ثبت در داروخانه</button></div><div class="card"><div id="stockList"></div></div>
+<div class="card"><div class="stock-head"><h2>داروخانه خانوادگی</h2><span class="pill">موجودی</span></div><input id="stockName" placeholder="نام دارو"><div class="grid"><input id="qty" type="number" min="0" placeholder="تعداد"><input id="expiry" type="month" aria-label="تاریخ انقضا"></div><input id="owner" placeholder="متعلق به چه کسی؟"><button class="btn primary" onclick="addStock()">ثبت در داروخانه</button></div><div class="card"><h2>داروهای موجود</h2><div id="stockList" class="stock-grid"></div></div>
 </section>
+<section id="about" class="tab hidden"><div class="card"><h2>دربارهٔ دارویار</h2><p><b>سلامتی همراه 🌿</b></p><p class="muted">نسخهٔ فعلی: ۰.۲.۰</p><p class="muted">تاریخ انتشار: ۳ دسامبر ۲۰۲۶</p></div><div class="card"><h2>تاریخچهٔ تغییرات</h2><div class="row"><div><b>نسخهٔ ۰.۲.۰</b><br><small>ظاهر داروخانه به شکل کارت‌های مرتب تغییر کرد و صفحهٔ «دربارهٔ برنامه» اضافه شد.</small></div></div><div class="row"><div><b>نسخهٔ ۰.۱.۰</b><br><small>نسخهٔ اولیه: امروز، داروهای من، داروخانه و پروندهٔ دارویی.</small></div></div></div></section>
 <section id="record" class="tab hidden"><div class="card"><h2>پرونده دارویی</h2><p class="muted">در نسخه کامل، هر عضو پرونده خصوصی با رمز مستقل و دسترسی خانوادگی مجاز خواهد داشت. این نمونه هنوز اطلاعات را فقط در همین مرورگر نگه می‌دارد.</p><div id="recordSummary"></div></div></section>
 <footer>سلامتی همراه · نمونه اولیه · اطلاعات فقط روی همین دستگاه ذخیره می‌شود</footer>
 </main>
@@ -42,7 +43,7 @@ let meds=load("meds"), stock=load("stock"), done=load("done");
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function render(){document.getElementById("todayList").innerHTML=meds.length?meds.map((m,i)=>`<div class="row"><div><b>${esc(m.name)}</b><br><small>${esc(m.dose)} · ${esc(m.time)}</small></div><button class="btn ${done.includes(i)?'':'primary'}" onclick="toggleDone(${i})">${done.includes(i)?"مصرف شد ✓":"مصرف کردم"}</button></div>`).join(""):"<p class='muted'>هنوز دارویی ثبت نشده؛ از بخش «داروهای من» اضافه کن.</p>";
 document.getElementById("medList").innerHTML=meds.map((m,i)=>`<div class="row"><div><b>${esc(m.name)}</b><br><small>${esc(m.dose)} · ${esc(m.time)} · ${esc(m.info)}</small></div><button class="btn" onclick="delMed(${i})">حذف</button></div>`).join("")||"<small>دارویی ثبت نشده.</small>";
-document.getElementById("stockList").innerHTML=stock.map(s=>`<div class="row"><div><b>${esc(s.name)}</b><br><small>تعداد: ${esc(s.qty)} · انقضا: ${esc(s.expiry||"ثبت نشده")} · متعلق به: ${esc(s.owner||"ثبت نشده")}</small></div></div>`).join("")||"<small>دارویی در داروخانه ثبت نشده.</small>";
+document.getElementById("stockList").innerHTML=stock.map(s=>`<article class="stock-item"><h3>${esc(s.name)}</h3><p>موجودی: ${esc(s.qty||"ثبت نشده")}</p><p>انقضا: ${esc(s.expiry||"ثبت نشده")}</p><p>متعلق به: ${esc(s.owner||"ثبت نشده")}</p></article>`).join("")||"<p class='muted'>دارویی در داروخانه ثبت نشده.</p>";
 document.getElementById("recordSummary").innerHTML=`داروهای فعال: ${meds.length}<br>اقلام داروخانه: ${stock.length}<br>مصرف‌های ثبت‌شده امروز: ${done.length}`;
 }
 function addMed(){let name=medName.value.trim();if(!name)return alert("نام دارو را وارد کن");meds.push({name,dose:dose.value,time:time.value,info:instructions.value});save("meds",meds);medName.value=dose.value=instructions.value="";render()}
